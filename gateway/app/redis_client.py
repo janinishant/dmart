@@ -1,0 +1,69 @@
+import redis.asyncio as redis
+import json
+import logging
+from typing import Optional, Any
+from app.config import settings
+
+logger = logging.getLogger(__name__)
+
+class RedisClient:
+    def __init__(self):
+        self.redis: Optional[redis.Redis] = None
+    
+    async def init_redis(self):
+        try:
+            self.redis = redis.from_url(
+                settings.redis_url,
+                encoding="utf-8",
+                decode_responses=True
+            )
+            # Test connection
+            await self.redis.ping()
+            logger.info("Redis connection initialized successfully")
+        except Exception as error:
+            logger.error(f"Failed to initialize Redis connection: {error}")
+            raise
+    
+    async def close_redis(self):
+        if self.redis:
+            await self.redis.close()
+            logger.info("Redis connection closed")
+    
+    async def get(self, key: str) -> Optional[Any]:
+        try:
+            value = await self.redis.get(key)
+            if value:
+                return json.loads(value)
+            return None
+        except Exception as error:
+            logger.error(f"Redis GET error for key {key}: {error}")
+            return None
+    
+    async def set(self, key: str, value: Any, ttl: Optional[int] = None) -> bool:
+        try:
+            serialized_value = json.dumps(value, default=str)
+            if ttl is None:
+                ttl = settings.redis_cache_ttl
+            
+            await self.redis.setex(key, ttl, serialized_value)
+            logger.info(f"Cached data for key: {key}")
+            return True
+        except Exception as error:
+            logger.error(f"Redis SET error for key {key}: {error}")
+            return False
+    
+    async def delete(self, key: str) -> bool:
+        try:
+            result = await self.redis.delete(key)
+            return bool(result)
+        except Exception as error:
+            logger.error(f"Redis DELETE error for key {key}: {error}")
+            return False
+
+redis_client = RedisClient()
+
+async def init_redis():
+    await redis_client.init_redis()
+
+async def get_redis():
+    return redis_client

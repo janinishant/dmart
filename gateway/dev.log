@@ -1,0 +1,29 @@
+2025-08-17 17:02:23,070 - app.database - ERROR - Failed to initialize database pool: password authentication failed for user "postgres"
+2025-08-17 17:23:56,061 - app.database - ERROR - Failed to initialize database pool: password authentication failed for user "postgres"
+2025-08-17 17:27:25,881 - app.database - ERROR - Failed to initialize database pool: password authentication failed for user "postgres"
+2025-08-17 17:32:06,609 - app.database - ERROR - Failed to initialize database pool: password authentication failed for user "postgres"
+2025-08-17 17:33:58,161 - app.database - ERROR - Failed to initialize database pool: password authentication failed for user "postgres"
+2025-08-17 17:34:48,216 - app.database - INFO - Database connection pool initialized
+2025-08-17 17:34:48,219 - app.redis_client - INFO - Redis connection initialized successfully
+2025-08-17 17:34:48,219 - app.main - INFO - Gateway service started successfully
+2025-08-17 17:35:17,600 - app.routers.products - INFO - Cache miss - fetching products from database
+2025-08-17 17:35:17,660 - app.redis_client - INFO - Cached data for key: products:limit:10
+2025-08-17 17:35:17,660 - app.routers.products - INFO - Retrieved 10 products from database and cached result
+2025-08-17 17:35:39,923 - app.routers.products - INFO - Retrieved 10 products from Redis cache
+2025-08-18 20:26:07,606 - app.main - INFO - Gateway service shutting down
+2025-08-18 20:26:08,497 - app.database - INFO - Database connection pool initialized
+2025-08-18 20:26:08,500 - app.redis_client - INFO - Redis connection initialized successfully
+2025-08-18 20:26:08,500 - app.main - INFO - Gateway service started successfully
+2025-08-18 20:26:15,637 - app.main - INFO - Gateway service shutting down
+2025-08-18 20:26:16,072 - app.database - INFO - Database connection pool initialized
+2025-08-18 20:26:16,073 - app.redis_client - INFO - Redis connection initialized successfully
+2025-08-18 20:26:16,073 - app.main - INFO - Gateway service started successfully
+2025-08-18 20:30:05,266 - app.main - INFO - Gateway service shutting down
+2025-08-18 20:30:05,936 - app.database - INFO - Database connection pool initialized
+2025-08-18 20:30:05,938 - app.redis_client - INFO - Redis connection initialized successfully
+2025-08-18 20:30:05,938 - app.main - INFO - Gateway service started successfully
+2025-08-18 20:40:16,855 - app.main - INFO - Gateway service shutting down
+2025-08-18 20:40:17,941 - app.database - INFO - Database connection pool initialized
+2025-08-18 20:40:17,947 - app.redis_client - INFO - Redis connection initialized successfully
+2025-08-18 20:40:17,947 - app.main - INFO - Gateway service started successfully
+2025-08-18 21:32:15,922 - app.main - INFO - Gateway service shutting down
