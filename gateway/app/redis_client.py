@@ -15,7 +15,9 @@ class RedisClient:
             self.redis = redis.from_url(
                 settings.redis_url,
                 encoding="utf-8",
-                decode_responses=True
+                decode_responses=True,
+                ssl=True,
+                ssl_check_hostname=False
             )
             # Test connection
             await self.redis.ping()
