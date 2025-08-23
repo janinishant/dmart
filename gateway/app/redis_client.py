@@ -1,6 +1,7 @@
 import redis.asyncio as redis
 import json
 import logging
+import ssl
 from typing import Optional, Any
 from app.config import settings
 
@@ -12,12 +13,16 @@ class RedisClient:
     
     async def init_redis(self):
         try:
+            # Create SSL context for AWS ElastiCache
+            ssl_context = ssl.create_default_context()
+            ssl_context.check_hostname = False
+            ssl_context.verify_mode = ssl.CERT_NONE
+            
             self.redis = redis.from_url(
                 settings.redis_url,
                 encoding="utf-8",
                 decode_responses=True,
-                ssl=True,
-                ssl_check_hostname=False
+                ssl_context=ssl_context
             )
             # Test connection
             await self.redis.ping()
