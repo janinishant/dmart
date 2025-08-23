@@ -1,4 +1,5 @@
 import os
+from urllib.parse import quote_plus
 from pydantic_settings import BaseSettings
 from pydantic import computed_field, Field
 
@@ -20,7 +21,9 @@ class Settings(BaseSettings):
     @computed_field
     @property
     def database_url(self) -> str:
-        return f"postgresql://{self.postgres_user}:{self.postgres_password}@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
+        # URL encode the password to handle special characters like #
+        encoded_password = quote_plus(self.postgres_password)
+        return f"postgresql://{self.postgres_user}:{encoded_password}@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
     
     class Config:
         case_sensitive = True  # Exact case matching
