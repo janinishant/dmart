@@ -24,7 +24,6 @@ class Settings(BaseSettings):
         encoded_password = quote_plus(self.postgres_password)
         return f"postgresql://{self.postgres_user}:{encoded_password}@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
 
-    @computed_field
     @property
     def redis_url(self) -> str:
         return f"redis://{self.redis_url}"

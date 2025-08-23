@@ -4,6 +4,7 @@ import logging
 import ssl
 from typing import Optional, Any
 from app.config import settings
+from urllib.parse import urlparse
 
 logger = logging.getLogger(__name__)
 
@@ -14,7 +15,6 @@ class RedisClient:
     async def init_redis(self):
         try:
             # Parse the Redis URL to get host and port
-            from urllib.parse import urlparse
             parsed = urlparse(settings.redis_url)
             host = parsed.hostname
             port = parsed.port or 6379
