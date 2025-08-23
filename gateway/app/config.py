@@ -21,23 +21,15 @@ class Settings(BaseSettings):
     @computed_field
     @property
     def database_url(self) -> str:
-        # URL encode the password to handle special characters like #
         encoded_password = quote_plus(self.postgres_password)
         return f"postgresql://{self.postgres_user}:{encoded_password}@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
+
+    @computed_field
+    @property
+    def redis_url(self) -> str:
+        return f"redis://{self.redis_url}"
     
     class Config:
-        case_sensitive = True  # Exact case matching
-
-# Debug: Print environment variables
-print("Environment variables:")
-for key in ['POSTGRES_HOST', 'POSTGRES_PASSWORD', 'REDIS_URL']:
-    print(f"{key}: {os.environ.get(key, 'NOT_FOUND')}")
+        case_sensitive = True 
 
 settings = Settings()
-
-# Debug: Print parsed settings
-print("Parsed settings:")
-print(f"Host: {settings.postgres_host}")
-print(f"User: {settings.postgres_user}")
-print(f"Password: {settings.postgres_password}")
-print(f"Database URL: {settings.database_url}")
