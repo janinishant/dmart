@@ -13,15 +13,23 @@ class RedisClient:
     
     async def init_redis(self):
         try:
+            # Parse the Redis URL to get host and port
+            from urllib.parse import urlparse
+            parsed = urlparse(settings.redis_url)
+            host = parsed.hostname
+            port = parsed.port or 6379
+            
             # Create SSL context for AWS ElastiCache
             ssl_context = ssl.create_default_context()
             ssl_context.check_hostname = False
             ssl_context.verify_mode = ssl.CERT_NONE
             
-            self.redis = redis.from_url(
-                settings.redis_url,
+            self.redis = redis.Redis(
+                host=host,
+                port=port,
                 encoding="utf-8",
                 decode_responses=True,
+                ssl=True,
                 ssl_context=ssl_context
             )
             # Test connection
