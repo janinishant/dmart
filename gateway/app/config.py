@@ -22,7 +22,6 @@ class Settings(BaseSettings):
         return f"postgresql://{self.postgres_user}:{self.postgres_password}@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
     
     class Config:
-        env_file = ".env"
         case_sensitive = True  # Exact case matching
 
 settings = Settings()
