@@ -1,7 +1,7 @@
 import os
 from urllib.parse import quote_plus
 from pydantic_settings import BaseSettings
-from pydantic import computed_field, Field
+from pydantic import computed_field, Field, field_validator
 
 class Settings(BaseSettings):
     # Database configuration - use alias for environment variable names
@@ -24,9 +24,12 @@ class Settings(BaseSettings):
         encoded_password = quote_plus(self.postgres_password)
         return f"postgresql://{self.postgres_user}:{encoded_password}@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
 
-    @property
-    def redis_url(self) -> str:
-        return f"redis://{self.redis_url}"
+    @field_validator('redis_url')
+    @classmethod
+    def validate_redis_url(cls, value: str) -> str:
+        if not value.startswith(('redis://', 'rediss://')):
+            return f"redis://{value}"
+        return value
     
     class Config:
         case_sensitive = True 
