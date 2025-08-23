@@ -31,3 +31,10 @@ for key in ['POSTGRES_HOST', 'POSTGRES_PASSWORD', 'REDIS_URL']:
     print(f"{key}: {os.environ.get(key, 'NOT_FOUND')}")
 
 settings = Settings()
+
+# Debug: Print parsed settings
+print("Parsed settings:")
+print(f"Host: {settings.postgres_host}")
+print(f"User: {settings.postgres_user}")
+print(f"Password: {settings.postgres_password}")
+print(f"Database URL: {settings.database_url}")
