@@ -1,3 +1,4 @@
+import os
 from pydantic_settings import BaseSettings
 from pydantic import computed_field, Field
 
@@ -23,5 +24,10 @@ class Settings(BaseSettings):
     
     class Config:
         case_sensitive = True  # Exact case matching
+
+# Debug: Print environment variables
+print("Environment variables:")
+for key in ['POSTGRES_HOST', 'POSTGRES_PASSWORD', 'REDIS_URL']:
+    print(f"{key}: {os.environ.get(key, 'NOT_FOUND')}")
 
 settings = Settings()
