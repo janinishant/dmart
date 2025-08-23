@@ -19,18 +19,14 @@ class RedisClient:
             host = parsed.hostname
             port = parsed.port or 6379
             
-            # Create SSL context for AWS ElastiCache
-            ssl_context = ssl.create_default_context()
-            ssl_context.check_hostname = False
-            ssl_context.verify_mode = ssl.CERT_NONE
-            
             self.redis = redis.Redis(
                 host=host,
                 port=port,
                 encoding="utf-8",
                 decode_responses=True,
                 ssl=True,
-                ssl_context=ssl_context
+                ssl_cert_reqs=None,
+                ssl_check_hostname=False
             )
             # Test connection
             await self.redis.ping()
