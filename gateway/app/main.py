@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Request, Response
-from fastapi.middleware.base import BaseHTTPMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware
 from app.routers import products, orders, checkout
 from app.config import settings
 from app.database import init_db
