@@ -11,8 +11,13 @@ logger = logging.getLogger(__name__)
 class RedisClient:
     def __init__(self):
         self.redis: Optional[redis.Redis] = None
+        self.connected: bool = False
     
-    async def init_redis(self):
+    async def ensure_connected(self):
+        """Lazily initialize Redis connection on first use"""
+        if self.connected and self.redis:
+            return True
+        
         try:
             # Parse the Redis URL to get host and port
             parsed = urlparse(settings.redis_url)
@@ -30,17 +35,25 @@ class RedisClient:
             )
             # Test connection
             await self.redis.ping()
+            self.connected = True
             logger.info("Redis connection initialized successfully")
+            return True
         except Exception as error:
             logger.error(f"Failed to initialize Redis connection: {error}")
-            raise
+            self.connected = False
+            self.redis = None
+            return False
     
     async def close_redis(self):
         if self.redis:
             await self.redis.close()
+            self.connected = False
             logger.info("Redis connection closed")
     
     async def get(self, key: str) -> Optional[Any]:
+        if not await self.ensure_connected():
+            return None
+        
         try:
             value = await self.redis.get(key)
             if value:
@@ -48,9 +61,13 @@ class RedisClient:
             return None
         except Exception as error:
             logger.error(f"Redis GET error for key {key}: {error}")
+            self.connected = False
             return None
     
     async def set(self, key: str, value: Any, ttl: Optional[int] = None) -> bool:
+        if not await self.ensure_connected():
+            return False
+        
         try:
             serialized_value = json.dumps(value, default=str)
             if ttl is None:
@@ -61,20 +78,22 @@ class RedisClient:
             return True
         except Exception as error:
             logger.error(f"Redis SET error for key {key}: {error}")
+            self.connected = False
             return False
     
     async def delete(self, key: str) -> bool:
+        if not await self.ensure_connected():
+            return False
+        
         try:
             result = await self.redis.delete(key)
             return bool(result)
         except Exception as error:
             logger.error(f"Redis DELETE error for key {key}: {error}")
+            self.connected = False
             return False
 
 redis_client = RedisClient()
-
-async def init_redis():
-    await redis_client.init_redis()
 
 async def get_redis():
     return redis_client
