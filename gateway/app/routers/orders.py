@@ -36,7 +36,7 @@ async def get_order_status(
             updated_at=order_row['updated_at']
         )
         
-        logger.info(f"Retrieved order status for order_id: {order_id}, status: {order.status}")
+        logger.warning(f"Retrieved order status for order_id: {order_id}, status: {order.status}")
         return order
         
     except HTTPException:
